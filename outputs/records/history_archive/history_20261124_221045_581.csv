@@ -1,9 +1,0 @@
-﻿record_id,timestamp,source_type,source_name,num_total,num_by_class_json,num_by_fine_json,main_class,avg_det_conf,avg_fine_conf,elapsed_ms,fps,frames_processed,video_duration_s,backend,output_path,notes
-20261124_220918_300461,2026-11-24 22:09:18,image,上传图片,0,{},{},-,0.0,0.0,90.9,11.0,1,,best + ResNet50 (cuda:0),,
-20261124_220922_996143,2026-11-24 22:09:22,image,上传图片,0,{},{},-,0.0,0.0,23.0,43.5,1,,best + ResNet50 (cuda:0),,
-20261124_220926_441816,2026-11-24 22:09:26,image,上传图片,0,{},{},-,0.0,0.0,20.2,49.5,1,,best + ResNet50 (cuda:0),,
-20261124_220952_119029,2026-11-24 22:09:52,image,上传图片,0,{},{},-,0.0,0.0,102.1,9.8,1,,best + ResNet50 (cuda:0),,
-20261124_220959_733569,2026-11-24 22:09:59,image,上传图片,0,{},{},-,0.0,0.0,174.5,5.7,1,,best + ResNet50 (cuda:0),,
-20261124_221009_190429,2026-11-24 22:10:09,image,上传图片,0,{},{},-,0.0,0.0,95.7,10.5,1,,best + ResNet50 (cuda:0),,
-20261124_221017_569121,2026-11-24 22:10:17,image,上传图片,0,{},{},-,0.0,0.0,25.3,39.5,1,,best + ResNet50 (cuda:0),,
-20261124_221024_877597,2026-11-24 22:10:24,image,上传图片,1,"{""cargo"": 1}","{""container_ship"": 1}",cargo,0.8065,0.9417,294.0,3.4,1,,best + ResNet50 (cuda:0),,

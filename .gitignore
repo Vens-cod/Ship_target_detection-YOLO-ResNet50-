@@ -1,1 +1,15 @@
-data
+data/
+weights/
+outputs/
+runs/
+.ultralytics/
+Ultralytics/
+.idea/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.mp4
+*.log
+app/appbak.py
+assets/

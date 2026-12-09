@@ -1,3 +1,0 @@
-﻿record_id,frame_index,det_index,video_time_s,x1,y1,x2,y2,det_class,det_conf,fine_class,fine_conf
-20261125_211120_203105,0,0,,1023,519,1551,570,cargo,0.6899,ore_carrier,0.8334
-20261125_211140_363166,0,0,,0,324,959,540,cargo,0.8279,general_cargo_ship,0.852

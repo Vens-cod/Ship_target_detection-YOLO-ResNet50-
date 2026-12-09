@@ -1,7 +1,0 @@
-path: C:/Users/Venss/Desktop/design/ship_design/data/detection
-train: images/train
-val: images/val
-test: images/test
-nc: 1
-names:
-  0: ship

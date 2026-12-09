@@ -1,4 +1,0 @@
-﻿group,accuracy,macro_f1,delta_accuracy
-clean,0.9156,0.9061,0.0
-backlight_heavy,0.8878,0.8837,-0.0278
-backlight_light,0.9028,0.8982,-0.0128

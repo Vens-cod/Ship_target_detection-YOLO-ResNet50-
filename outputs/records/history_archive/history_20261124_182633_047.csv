@@ -1,2 +1,0 @@
-﻿record_id,timestamp,source_type,source_name,num_total,num_by_class_json,num_by_fine_json,main_class,avg_det_conf,avg_fine_conf,elapsed_ms,fps,frames_processed,video_duration_s,backend,output_path,notes
-20261124_182430_460163,2026-11-24 18:24:30,image,上传图片,1,"{""cargo"": 1}","{""container_ship"": 1}",cargo,0.7338,0.9301,213.7,4.7,1,,best + ResNet50 (cuda:0),,

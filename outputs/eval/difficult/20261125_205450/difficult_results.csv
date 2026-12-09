@@ -1,4 +1,0 @@
-﻿model,group,operator,level,mAP50,mAP50_95,precision,recall,delta_mAP50,delta_mAP50_95
-yolo11n_baseline,clean,-,-,0.9866,0.7418,0.9704,0.9562,0.0,0.0
-yolo11n_baseline,backlight_heavy,backlight,heavy,0.9836,0.7071,0.9684,0.9482,-0.003,-0.0347
-yolo11n_baseline,backlight_light,backlight,light,0.9903,0.7427,0.9721,0.9686,0.0037,0.0009

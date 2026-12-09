@@ -1,7 +1,0 @@
-true\pred,ore_carrier,bulk_cargo_carrier,general_cargo_ship,container_ship,fishing_boat,passenger_ship,未识别,未定位
-ore_carrier,192,7,0,0,0,0,3,6
-bulk_cargo_carrier,2,177,0,0,0,1,3,6
-general_cargo_ship,7,27,94,2,4,0,21,1
-container_ship,0,0,2,87,0,0,1,0
-fishing_boat,0,0,1,0,223,2,2,13
-passenger_ship,0,0,0,0,10,37,1,4

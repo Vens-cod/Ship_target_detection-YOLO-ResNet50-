@@ -1,7 +1,0 @@
-path: C:/Users/Venss/Desktop/design/ship_design/data/difficult/glare_heavy
-train: images
-val: images
-test: images
-nc: 1
-names:
-  0: ship

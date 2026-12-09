@@ -1,3 +1,0 @@
-﻿record_id,timestamp,source_type,source_name,num_total,num_by_class_json,num_by_fine_json,main_class,avg_det_conf,avg_fine_conf,elapsed_ms,fps,frames_processed,video_duration_s,backend,output_path,notes
-20261125_211120_203105,2026-11-25 21:11:20,image,上传图片,1,"{""cargo"": 1}","{""ore_carrier"": 1}",cargo,0.6899,0.8334,229.9,4.3,1,,best + ResNet50 (cuda:0),,
-20261125_211140_363166,2026-11-25 21:11:40,image,演示数据,1,"{""cargo"": 1}","{""general_cargo_ship"": 1}",cargo,0.8279,0.852,129.9,7.7,1,,best + ResNet50 (cuda:0),,示例图

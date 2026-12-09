@@ -1,2 +1,0 @@
-weights,mAP50,mAP50_95,precision,recall,fps,params_m,weights_size_mb,detection_precision_at_conf,detection_recall_at_conf,gt_boxes,tp,fp,fn,clean_images,eval_images
-outputs\yolo\yolov8n_baseline_dev\weights\best.pt,0.9873,0.7936,0.977,0.9675,483.9,3.138,6.19,0.9495,0.9794,922,903,48,19,648,700
