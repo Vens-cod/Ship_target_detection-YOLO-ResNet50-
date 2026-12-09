@@ -1,0 +1,2 @@
+﻿record_id,frame_index,det_index,video_time_s,x1,y1,x2,y2,det_class,det_conf,fine_class,fine_conf
+20261124_182430_460163,0,0,,25,28,322,82,cargo,0.7338,container_ship,0.9301

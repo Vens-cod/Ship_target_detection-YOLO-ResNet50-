@@ -1,0 +1,107 @@
+{
+  "created_at_utc": "2026-11-27T13:42:07.286117+00:00",
+  "run_name": "resnet50_v2_degraded",
+  "python": "3.11.17",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "data_root": "C:\\Users\\Venss\\Desktop\\design\\ship_design\\data\\classification",
+  "split_sizes": {
+    "train": 6450,
+    "val": 1834,
+    "test": 936
+  },
+  "class_names": [
+    "ore_carrier",
+    "bulk_cargo_carrier",
+    "general_cargo_ship",
+    "container_ship",
+    "fishing_boat",
+    "passenger_ship"
+  ],
+  "config": {
+    "img_size": 224,
+    "batch": 32,
+    "epochs": 18,
+    "freeze_epochs": 3,
+    "lr_head": 0.001,
+    "lr_backbone": 0.0001,
+    "weight_decay": 0.0005,
+    "class_weights": true,
+    "label_smoothing": 0.1,
+    "seed": 20261121,
+    "workers": 4
+  },
+  "degrade_aug": {
+    "enabled": true,
+    "prob": 0.35,
+    "ops": {
+      "low_light": 0.6,
+      "fog": 0.4
+    }
+  },
+  "best_val_macro_f1": 0.9321,
+  "test": {
+    "loss": 0.8231,
+    "accuracy": 0.8985,
+    "macro_f1": 0.8761,
+    "per_class_f1": {
+      "ore_carrier": 0.9492,
+      "bulk_cargo_carrier": 0.8852,
+      "general_cargo_ship": 0.7734,
+      "container_ship": 0.9778,
+      "fishing_boat": 0.9318,
+      "passenger_ship": 0.7391
+    },
+    "confusion": [
+      [
+        196,
+        10,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        185,
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        9,
+        33,
+        99,
+        2,
+        12,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        88,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        239,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18,
+        34
+      ]
+    ]
+  },
+  "elapsed_sec": 373.7
+}

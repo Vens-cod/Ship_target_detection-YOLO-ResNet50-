@@ -1,0 +1,29 @@
+# B6 补测：YOLO11n + 只加雾（A1'）
+# 目的：补齐四档消融 A0（无）→ A1（只低照度）→ A1'（只雾）→ A2（低照度+雾），
+# 用于判断"雾重档的提升"到底来自雾增强，还是来自低照度增强的正向迁移。
+# 与基线 configs/yolo_train.yaml 的差别仅末尾四行。
+
+project: outputs/yolo
+epochs: 80
+imgsz: 640
+batch: 8
+device: 0
+workers: 4
+patience: 20
+seed: 20261121
+
+pretrained: true
+deterministic: true
+amp: true
+optimizer: auto
+cos_lr: false
+close_mosaic: 10
+cache: false
+save_period: -1
+verbose: true
+
+# ── 改进项：在线随机退化增强（只作用于训练集） ──────────────────────────
+degrade_enabled: true
+degrade_prob: 0.35
+degrade_ops:                # A1'：只加雾
+  fog: 1.0

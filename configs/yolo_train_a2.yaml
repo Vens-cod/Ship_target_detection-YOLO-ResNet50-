@@ -1,0 +1,30 @@
+# B4 改进 A2：YOLO11n + 低照度 & 雾 在线增强
+# 与基线 configs/yolo_train.yaml 的唯一差别：末尾四行 degrade_* 配置。
+# 与 A1 的差别：degrade_ops 从「只低照度」改为「低照度 0.6 + 雾 0.4」。
+
+project: outputs/yolo
+epochs: 80
+imgsz: 640
+batch: 8
+device: 0
+workers: 4
+patience: 20
+seed: 20261121
+
+# Reproducibility and baseline behaviour
+pretrained: true
+deterministic: true
+amp: true
+optimizer: auto
+cos_lr: false
+close_mosaic: 10
+cache: false
+save_period: -1
+verbose: true
+
+# ── 改进项：在线随机退化增强（只作用于训练集） ──────────────────────────
+degrade_enabled: true
+degrade_prob: 0.35          # 每张训练图被退化的概率（与 A1 一致，只改算子配比）
+degrade_ops:                # A2：低照度 + 雾
+  low_light: 0.6
+  fog: 0.4

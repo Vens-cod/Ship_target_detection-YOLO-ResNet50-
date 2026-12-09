@@ -1,0 +1,24 @@
+# ResNet50 六类船型分类训练配置
+# 数据：data/classification（由检测框裁剪，跟随检测数据集的源分组划分）
+# 参考：data/DATASET_README.md 第 5 节的裁剪统计
+
+# 输入与批大小
+img_size: 224                 # letterbox 到 224×224（保持长宽比，不压扁船体）
+batch: 32
+
+# 训练轮数与两段式策略
+epochs: 18                    # 总轮数
+freeze_epochs: 3              # 前 N 轮冻结骨干，只训分类头
+
+# 学习率
+lr_head: 0.001                # 新分类头
+lr_backbone: 0.0001           # 解冻后的骨干（比分类头小一个量级）
+weight_decay: 0.0005
+
+# 不均衡与正则
+class_weights: true           # 按频率倒数加权（矿砂船:客船 ≈ 4.7:1）
+label_smoothing: 0.1
+
+# 运行
+seed: 20261121
+workers: 4

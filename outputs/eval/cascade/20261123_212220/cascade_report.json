@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-11-23T21:22:20",
+  "split": "test",
+  "images": 5,
+  "gt_boxes": 5,
+  "thresholds": {
+    "det_conf": 0.25,
+    "nms_iou": 0.45,
+    "cls_conf": 0.5,
+    "match_iou": 0.5
+  },
+  "detection": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "classification": {
+    "on_gt_crop_accuracy": 0.0,
+    "on_pred_crop_accuracy": 0.0,
+    "domain_gap_points": 0.0,
+    "rejected_as_unknown": 0
+  },
+  "end_to_end": {
+    "correct": 0,
+    "misclassified": 5,
+    "localized_fail": 0,
+    "accuracy": 0.0
+  },
+  "speed": {
+    "avg_total_ms": 47.75,
+    "p50_ms": 23.13,
+    "p95_ms": 123.17,
+    "fps_equivalent": 20.9,
+    "wall_sec": 0.4
+  }
+}

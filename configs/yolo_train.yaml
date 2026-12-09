@@ -1,0 +1,23 @@
+# Development baseline configuration for SeaShips YOLO training.
+# Keep this file unchanged for YOLOv8n and YOLO11n baseline comparisons.
+# Targeted illumination/glare improvements belong in a separate later config.
+
+project: outputs/yolo
+epochs: 80
+imgsz: 640
+batch: 8
+device: 0
+workers: 4
+patience: 20
+seed: 20261121
+
+# Reproducibility and baseline behaviour
+pretrained: true
+deterministic: true
+amp: true
+optimizer: auto
+cos_lr: false
+close_mosaic: 10
+cache: false
+save_period: -1
+verbose: true

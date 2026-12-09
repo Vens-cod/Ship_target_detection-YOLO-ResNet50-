@@ -1,0 +1,42 @@
+{
+  "created_at": "20261125_205450",
+  "imgsz": 640,
+  "rows": [
+    {
+      "model": "yolo11n_baseline",
+      "group": "clean",
+      "operator": "-",
+      "level": "-",
+      "mAP50": 0.9866,
+      "mAP50_95": 0.7418,
+      "precision": 0.9704,
+      "recall": 0.9562,
+      "delta_mAP50": 0.0,
+      "delta_mAP50_95": 0.0
+    },
+    {
+      "model": "yolo11n_baseline",
+      "group": "backlight_heavy",
+      "operator": "backlight",
+      "level": "heavy",
+      "mAP50": 0.9836,
+      "mAP50_95": 0.7071,
+      "precision": 0.9684,
+      "recall": 0.9482,
+      "delta_mAP50": -0.003,
+      "delta_mAP50_95": -0.0347
+    },
+    {
+      "model": "yolo11n_baseline",
+      "group": "backlight_light",
+      "operator": "backlight",
+      "level": "light",
+      "mAP50": 0.9903,
+      "mAP50_95": 0.7427,
+      "precision": 0.9721,
+      "recall": 0.9686,
+      "delta_mAP50": 0.0037,
+      "delta_mAP50_95": 0.0009
+    }
+  ]
+}

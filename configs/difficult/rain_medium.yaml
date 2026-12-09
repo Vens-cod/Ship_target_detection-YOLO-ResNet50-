@@ -1,0 +1,8 @@
+# 困难场景：rain / medium（合成退化，仅评测）
+path: ../../data/difficult/rain_medium
+train: images
+val: images
+test: images
+nc: 1
+names:
+  0: ship

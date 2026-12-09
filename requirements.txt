@@ -1,0 +1,177 @@
+# ==============================================================================
+#  船舶检测与细粒度分类系统 —— Python 依赖清单
+#  课题：基于 YOLO 与 ResNet50 的船舶检测与细粒度分类系统设计
+# ==============================================================================
+#
+# 【环境信息】
+#   环境管理：conda
+#   环境名称：ship
+#   Python  ：3.11        ← 见本文件末尾"为什么是 3.11"的说明
+#   硬件    ：NVIDIA GeForce RTX 3070（8 GB 显存，Ampere 架构，算力 8.6）
+#
+# 【本文件用途】
+#   1. 迁移 / 重装环境时的安装依据
+#   2. 论文"实验环境"章节的引用来源（任务书要求"数据完整可复现"）
+#   3. 答辩时回答"你的实验环境是什么"的依据
+#
+# 【注意：这个文件必须用 pip 安装，不要用 conda install】
+#   原因：torch / gradio / ultralytics 三个包在 conda 频道上版本滞后或缺失，
+#         尤其 gradio 曾长期停留在有安全漏洞的 5.x。统一走 pip 最省心。
+#
+# ──────────────────────────────────────────────────────────────────────────────
+#  安装命令（分两步，第二步的 --index-url 不能省）
+# ──────────────────────────────────────────────────────────────────────────────
+#
+#   conda create -n ship python=3.11 -y
+#   conda activate ship
+#
+#   # 第 1 步：Web 界面 + 基础库（约 100 MB）
+#   pip install "gradio>=6.16.0,<7.0" "numpy>=1.26,<3.0" "pillow>=10.0,<13.0" "pandas>=2.0,<4.0"
+#
+#   # 第 2 步：PyTorch GPU 版（约 2.5 GB）
+#   #   ★★ 必须带 --index-url，否则装到的是 CPU 版，训练会慢几十倍 ★★
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+#   # 第 3 步：YOLO 及配套
+#   pip install "ultralytics>=8.3.0" opencv-python scikit-learn matplotlib seaborn tensorboard
+#
+#   # 第 4 步：验证 GPU 是否真的可用（必须看到 True）
+#   python -c "import torch; print('CUDA:', torch.cuda.is_available(), '|', torch.cuda.get_device_name(0) if torch.cuda.is_available() else '未检测到显卡')"
+#
+# ──────────────────────────────────────────────────────────────────────────────
+#  若要一键重装整个环境（含 GPU）
+#      pip install -r requirements.txt \
+#          --extra-index-url https://download.pytorch.org/whl/cu121
+#  说明：用 --extra-index-url 而不是 --index-url，这样 PyPI 仍是主索引
+#        （gradio/ultralytics 从这里取），PyTorch 官方源作为补充索引提供 GPU 版 torch。
+# ──────────────────────────────────────────────────────────────────────────────
+
+
+# ==============================================================================
+# 【第一部分】Web 界面与基础库 —— 运行 app/app.py 必需
+# ==============================================================================
+
+# Web 可视化界面框架。用于搭建船舶检测与细粒度分类的可视化系统。
+#
+# ★为什么下限必须是 6.16.0★
+#   4.x / 5.x 全系列存在以下已知漏洞，且官方只在 6.x 分支修复：
+#     CVE-2026-28414  6.7.0 修复   Windows + Python 3.13 下绝对路径穿越，可任意读取文件
+#     CVE-2026-27167  6.6.0 修复   OAuth 会话泄露 HuggingFace token
+#     CVE-2026-28416  6.6.0 修复   SSRF（gr.load 代理信任问题）
+#     CVE-2026-28415  6.6.0 修复   OAuth 开放重定向
+#     CVE-2026-49119  6.16.0 修复  FileExplorer 组件路径穿越
+#   本项目只监听 127.0.0.1，实际风险很低，但没必要用带漏洞的版本。
+#
+# 上限 <7.0 是为了避免未来 7.x 的破坏性变更影响已完成的代码。
+#
+# ★Gradio 6 的关键变更（写代码时踩过的坑，务必记住）★
+#   theme / css / css_paths / js / head / head_paths 这些应用级参数，
+#   已从 gr.Blocks() 构造函数【移到 launch()】。
+#   写在 gr.Blocks() 里【不会报错】，只会打一条 UserWarning，
+#   然后把值存进 _deprecated_theme / _deprecated_css 这两个属性——
+#   而这两个属性在整个 Gradio 源码中【只被赋值、从不被读取】。
+#   结果是：样式被静默丢弃，页面退化成默认样式，只在终端留一行警告。
+#   app.py 已按 Gradio 6 的正确写法处理。
+gradio>=6.16.0,<7.0
+
+# 数值计算。图像在界面层与推理层之间以 numpy 数组传递，格式 (H, W, 3) uint8 RGB。
+# 上限 <3.0 因为 gradio 要求 numpy<3.0；下限 1.26 兼顾 numpy 1.x / 2.x 两种环境。
+numpy>=1.26,<3.0
+
+# 图像读写与绘制检测框。
+# ★为什么画框用 Pillow 而不是 OpenCV★
+#   因为检测框标签里有中文（"货船""集装箱船"），OpenCV 的 putText 不支持中文，
+#   会渲染成一串问号。PIL 配合中文字体可以正常显示。
+# ★上限 <13.0★ 这是 gradio 6.16 硬性要求（pillow<13.0），超了会依赖冲突。
+pillow>=10.0,<13.0
+
+# 两处用途：
+#   1. 构造 gr.BarPlot 需要的"长表"格式 DataFrame（船型分布图、置信度分布图）
+#   2. 检测记录导出为 CSV
+# 上限 <4.0 是 gradio 的要求（pandas<4.0）。
+pandas>=2.0,<4.0
+
+
+# ==============================================================================
+# 【第二部分】深度学习与模型训练
+# ==============================================================================
+
+# PyTorch 深度学习框架（任务书指定 PyTorch 2.x）
+#
+# ★★★ 安装时必须指定 CUDA 12.1 构建版本，这一步最容易装错 ★★★
+#   RTX 3070 是 Ampere 架构（算力 8.6），需要 CUDA 11.8 或 12.1 的构建。
+#   直接 pip install torch 装到的是 CPU 版，训练速度差几十倍。
+#
+#   正确命令（注意 --index-url 指向 PyTorch 官方源，不要换成国内镜像源，
+#             国内镜像不完整镜像 PyTorch index，换了会静默装成 CPU 版）：
+#       pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+#   装完必须验证：
+#       python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+#   期望输出：True NVIDIA GeForce RTX 3070
+#   若输出 False → 装成 CPU 版了，执行 pip uninstall torch torchvision -y 后重装。
+#
+# ★不要装 torch 2.4.0★
+#   ultralytics 的依赖声明里明确写了 torch!=2.4.0（Windows 平台），
+#   装这个版本会和 ultralytics 产生依赖冲突。
+torch
+
+# 提供 ResNet50 预训练权重（级联结构中的细粒度分类器）。
+# 必须与 torch 同批安装，两者版本需匹配（由 PyTorch 官方源自动解析）。
+torchvision
+
+# YOLO 目标检测算法库（YOLOv8 / YOLO11），任务的检测环节核心依赖。
+# 任务书要求"复现不少于 2 种 YOLO 变体作为基线"，本库同时提供 v8 与 11 系列权重。
+# 下限 8.3.0：该版本系列同时支持 YOLOv8 与 YOLO11。
+# 依赖关系：本包会自动带上 opencv-python、matplotlib、scipy、pyyaml、polars 等。
+ultralytics>=8.3.0
+
+# OpenCV。用于视频逐帧读取与写出（cv2.VideoCapture / cv2.VideoWriter），
+# 对应任务书"支持视频文件输入"和"视频处理帧率 ≥ 20 FPS"的要求。
+opencv-python
+
+# 分类评价指标：混淆矩阵、classification_report（Accuracy/Precision/Recall/F1）。
+# 任务书 2.④ 明确要求报告这些指标。
+scikit-learn
+
+# 论文图表绘制：混淆矩阵热力图、精度曲线、消融实验对比柱状图等。
+matplotlib
+
+# 混淆矩阵热力图美化（可选）。若不想多装依赖，用 matplotlib 手绘也行。
+seaborn
+
+# 训练过程可视化。对应任务书开发环境表中的"实验记录与可视化：TensorBoard"。
+# ultralytics 训练时会自动写入 TensorBoard 日志。
+# 查看方式：tensorboard --logdir outputs/logs
+tensorboard
+
+
+# ==============================================================================
+# 【说明】为什么 Python 版本选 3.11
+# ==============================================================================
+#
+#  依赖                最低 Python 要求   3.11 是否满足
+#  ─────────────────────────────────────────────────
+#  gradio 6.16+        3.10               满足
+#  ultralytics 8.3+    3.8                满足
+#  PyTorch 2.x         3.9+               满足
+#
+#  为什么不选 3.14：太新，PyTorch 与 ultralytics 的预编译包（wheel）常常跟不上，
+#                   会卡在"找不到匹配版本"，在 PyTorch 官网也选不到对应构建。
+#  为什么不选 3.13：部分科学计算库的 wheel 支持仍不完整。
+#  为什么不选 3.10：它是所有依赖的最低线，属于"刚够用"，没必要贴底线。
+#
+#  3.12 同样可用。选 3.11 是因为它在 torch / ultralytics / opencv / scipy 上
+#  踩坑记录最少、社区问答最多——出问题时搜到的答案大概率就是 3.11 环境下的。
+#
+#
+# ==============================================================================
+# 【提示】把实际安装的确切版本留档，便于论文复现
+# ==============================================================================
+#
+#   conda list > environment_snapshot.txt
+#   pip freeze > requirements-lock.txt
+#
+#  上面的 requirements.txt 用的是"版本范围"，保证未来重装不踩坑；
+#  这两个快照文件记录的是"本次实验的确切版本"，用于论文的环境复现说明。
+#  两者用途不同，建议都保留。

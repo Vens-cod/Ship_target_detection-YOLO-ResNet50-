@@ -1,0 +1,46 @@
+{
+  "weights": "weights/best.pt (B4-A2)",
+  "conf": 0.25,
+  "images": 516,
+  "false_positive_images": 7,
+  "fpr": 0.0136,
+  "avg_boxes_per_image": 0.0136,
+  "elapsed_s": 18.2,
+  "false_positives": [
+    {
+      "file": "1c7aeafcc.jpg",
+      "boxes": 1,
+      "max_conf": 0.4587
+    },
+    {
+      "file": "26c68cd42.jpg",
+      "boxes": 1,
+      "max_conf": 0.3578
+    },
+    {
+      "file": "4ded8a794.jpg",
+      "boxes": 1,
+      "max_conf": 0.2797
+    },
+    {
+      "file": "6c09de5fe.jpg",
+      "boxes": 1,
+      "max_conf": 0.3218
+    },
+    {
+      "file": "7f64863f8.jpg",
+      "boxes": 1,
+      "max_conf": 0.6383
+    },
+    {
+      "file": "NoObject_bck_581_jpg.rf.05b570763808bb28eb270b5f42a812f5.jpg",
+      "boxes": 1,
+      "max_conf": 0.6182
+    },
+    {
+      "file": "NoObject_f52a6f152.jpg",
+      "boxes": 1,
+      "max_conf": 0.3806
+    }
+  ]
+}

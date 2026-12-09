@@ -1,0 +1,120 @@
+{
+  "created_at": "20261127_214603",
+  "weights": "weights\\resnet50_best.pth",
+  "rows": [
+    {
+      "group": "clean",
+      "accuracy": 0.9071,
+      "macro_f1": 0.8854,
+      "delta_accuracy": 0.0
+    },
+    {
+      "group": "backlight_heavy",
+      "accuracy": 0.9103,
+      "macro_f1": 0.8963,
+      "delta_accuracy": 0.0032
+    },
+    {
+      "group": "backlight_light",
+      "accuracy": 0.9081,
+      "macro_f1": 0.8886,
+      "delta_accuracy": 0.0011
+    },
+    {
+      "group": "backlight_medium",
+      "accuracy": 0.9071,
+      "macro_f1": 0.8904,
+      "delta_accuracy": 0.0
+    },
+    {
+      "group": "fog_heavy",
+      "accuracy": 0.7756,
+      "macro_f1": 0.7557,
+      "delta_accuracy": -0.1314
+    },
+    {
+      "group": "fog_light",
+      "accuracy": 0.9071,
+      "macro_f1": 0.89,
+      "delta_accuracy": 0.0
+    },
+    {
+      "group": "fog_medium",
+      "accuracy": 0.8675,
+      "macro_f1": 0.8502,
+      "delta_accuracy": -0.0395
+    },
+    {
+      "group": "glare_heavy",
+      "accuracy": 0.9049,
+      "macro_f1": 0.8828,
+      "delta_accuracy": -0.0021
+    },
+    {
+      "group": "glare_light",
+      "accuracy": 0.9071,
+      "macro_f1": 0.8855,
+      "delta_accuracy": 0.0
+    },
+    {
+      "group": "glare_medium",
+      "accuracy": 0.906,
+      "macro_f1": 0.8838,
+      "delta_accuracy": -0.0011
+    },
+    {
+      "group": "low_light_heavy",
+      "accuracy": 0.8857,
+      "macro_f1": 0.8695,
+      "delta_accuracy": -0.0214
+    },
+    {
+      "group": "low_light_light",
+      "accuracy": 0.9081,
+      "macro_f1": 0.8911,
+      "delta_accuracy": 0.0011
+    },
+    {
+      "group": "low_light_medium",
+      "accuracy": 0.8964,
+      "macro_f1": 0.8819,
+      "delta_accuracy": -0.0107
+    },
+    {
+      "group": "low_quality_heavy",
+      "accuracy": 0.8932,
+      "macro_f1": 0.8809,
+      "delta_accuracy": -0.0139
+    },
+    {
+      "group": "low_quality_light",
+      "accuracy": 0.9081,
+      "macro_f1": 0.8882,
+      "delta_accuracy": 0.0011
+    },
+    {
+      "group": "low_quality_medium",
+      "accuracy": 0.9049,
+      "macro_f1": 0.8841,
+      "delta_accuracy": -0.0021
+    },
+    {
+      "group": "rain_heavy",
+      "accuracy": 0.9049,
+      "macro_f1": 0.8886,
+      "delta_accuracy": -0.0021
+    },
+    {
+      "group": "rain_light",
+      "accuracy": 0.9113,
+      "macro_f1": 0.8904,
+      "delta_accuracy": 0.0043
+    },
+    {
+      "group": "rain_medium",
+      "accuracy": 0.9124,
+      "macro_f1": 0.8898,
+      "delta_accuracy": 0.0053
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# 困难场景：low_quality / light（合成退化，仅评测）
+path: ../../data/difficult/low_quality_light
+train: images
+val: images
+test: images
+nc: 1
+names:
+  0: ship

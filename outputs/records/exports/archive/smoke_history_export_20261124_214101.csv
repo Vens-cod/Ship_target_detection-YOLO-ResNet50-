@@ -1,0 +1,2 @@
+﻿record_id,timestamp,source_type,source_name,num_total,num_by_class_json,num_by_fine_json,main_class,avg_det_conf,avg_fine_conf,elapsed_ms,fps,frames_processed,video_duration_s,backend,output_path,notes
+20261124_213931_929883,2026-11-24 21:39:31,image,测试,3,"{""fishing"": 2, ""ship"": 1}","{""fishing_boat"": 2, ""unknown"": 1}",fishing,0.7118,0.8054,32.3,31.0,1,,演示数据（未接入真实模型）,,

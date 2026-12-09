@@ -1,0 +1,32 @@
+{
+  "weights": "weights\\best.pt",
+  "weights_size_mb": 5.23,
+  "split": "test",
+  "images": null,
+  "mAP50": 0.9888,
+  "mAP50_95": 0.7431,
+  "precision": 0.9672,
+  "recall": 0.9605,
+  "params_m": 2.605,
+  "speed_ms": {
+    "preprocess": 0.456,
+    "inference": 1.503,
+    "loss": 0.001,
+    "postprocess": 0.648
+  },
+  "fps": 383.4,
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "eval_images": 700,
+  "conf_threshold": 0.25,
+  "match_iou": 0.5,
+  "gt_boxes": 936,
+  "pred_boxes": 999,
+  "tp": 912,
+  "fp": 87,
+  "fn": 24,
+  "image_level_fp_count": 68,
+  "image_level_fn_count": 24,
+  "clean_images": 620,
+  "detection_precision_at_conf": 0.9129,
+  "detection_recall_at_conf": 0.9744
+}

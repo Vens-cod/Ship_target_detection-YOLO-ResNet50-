@@ -1,0 +1,7 @@
+fine_class,cn_name,gt_count,gt_crop_correct,pred_crop_correct,gt_crop_acc,pred_crop_acc
+ore_carrier,矿砂船,208,201,192,0.9663,0.9231
+bulk_cargo_carrier,散货船,189,184,177,0.9735,0.9365
+general_cargo_ship,普通货船,156,107,94,0.6859,0.6026
+container_ship,集装箱船,90,87,87,0.9667,0.9667
+fishing_boat,渔船,241,234,223,0.971,0.9253
+passenger_ship,客船,52,36,37,0.6923,0.7115

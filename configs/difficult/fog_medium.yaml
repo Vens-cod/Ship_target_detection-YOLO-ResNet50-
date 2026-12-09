@@ -1,0 +1,8 @@
+# 困难场景：fog / medium（合成退化，仅评测）
+path: ../../data/difficult/fog_medium
+train: images
+val: images
+test: images
+nc: 1
+names:
+  0: ship

@@ -1,0 +1,120 @@
+{
+  "created_at": "20261126_222714",
+  "weights": "C:\\Users\\Venss\\Desktop\\design\\ship_design\\outputs\\resnet\\resnet50_v1\\weights\\best.pth",
+  "rows": [
+    {
+      "group": "clean",
+      "accuracy": 0.9156,
+      "macro_f1": 0.9061,
+      "delta_accuracy": 0.0
+    },
+    {
+      "group": "backlight_heavy",
+      "accuracy": 0.8878,
+      "macro_f1": 0.8837,
+      "delta_accuracy": -0.0278
+    },
+    {
+      "group": "backlight_light",
+      "accuracy": 0.9028,
+      "macro_f1": 0.8982,
+      "delta_accuracy": -0.0128
+    },
+    {
+      "group": "backlight_medium",
+      "accuracy": 0.8889,
+      "macro_f1": 0.8856,
+      "delta_accuracy": -0.0267
+    },
+    {
+      "group": "fog_heavy",
+      "accuracy": 0.3451,
+      "macro_f1": 0.2233,
+      "delta_accuracy": -0.5705
+    },
+    {
+      "group": "fog_light",
+      "accuracy": 0.8814,
+      "macro_f1": 0.8744,
+      "delta_accuracy": -0.0342
+    },
+    {
+      "group": "fog_medium",
+      "accuracy": 0.7318,
+      "macro_f1": 0.6549,
+      "delta_accuracy": -0.1838
+    },
+    {
+      "group": "glare_heavy",
+      "accuracy": 0.9167,
+      "macro_f1": 0.9063,
+      "delta_accuracy": 0.0011
+    },
+    {
+      "group": "glare_light",
+      "accuracy": 0.9167,
+      "macro_f1": 0.9062,
+      "delta_accuracy": 0.0011
+    },
+    {
+      "group": "glare_medium",
+      "accuracy": 0.9156,
+      "macro_f1": 0.9052,
+      "delta_accuracy": 0.0
+    },
+    {
+      "group": "low_light_heavy",
+      "accuracy": 0.7447,
+      "macro_f1": 0.721,
+      "delta_accuracy": -0.1709
+    },
+    {
+      "group": "low_light_light",
+      "accuracy": 0.9241,
+      "macro_f1": 0.9192,
+      "delta_accuracy": 0.0085
+    },
+    {
+      "group": "low_light_medium",
+      "accuracy": 0.8974,
+      "macro_f1": 0.888,
+      "delta_accuracy": -0.0182
+    },
+    {
+      "group": "low_quality_heavy",
+      "accuracy": 0.8964,
+      "macro_f1": 0.8883,
+      "delta_accuracy": -0.0192
+    },
+    {
+      "group": "low_quality_light",
+      "accuracy": 0.9145,
+      "macro_f1": 0.9043,
+      "delta_accuracy": -0.0011
+    },
+    {
+      "group": "low_quality_medium",
+      "accuracy": 0.9113,
+      "macro_f1": 0.9009,
+      "delta_accuracy": -0.0043
+    },
+    {
+      "group": "rain_heavy",
+      "accuracy": 0.9028,
+      "macro_f1": 0.8959,
+      "delta_accuracy": -0.0128
+    },
+    {
+      "group": "rain_light",
+      "accuracy": 0.9177,
+      "macro_f1": 0.9082,
+      "delta_accuracy": 0.0021
+    },
+    {
+      "group": "rain_medium",
+      "accuracy": 0.9156,
+      "macro_f1": 0.9096,
+      "delta_accuracy": 0.0
+    }
+  ]
+}

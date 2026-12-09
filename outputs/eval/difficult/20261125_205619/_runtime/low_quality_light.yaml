@@ -1,0 +1,7 @@
+path: C:/Users/Venss/Desktop/design/ship_design/data/difficult/low_quality_light
+train: images
+val: images
+test: images
+nc: 1
+names:
+  0: ship

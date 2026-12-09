@@ -1,0 +1,26 @@
+# ResNet50 六类船型分类训练配置（带退化增强）
+# 与基线 configs/resnet_train.yaml 的唯一差别：末尾四行 degrade_*。
+# 目的：让分类器也见过夜间/雾天的裁剪图（B4 的"分类器版"）。
+
+img_size: 224
+batch: 32
+
+epochs: 18
+freeze_epochs: 3
+
+lr_head: 0.001
+lr_backbone: 0.0001
+weight_decay: 0.0005
+
+class_weights: true
+label_smoothing: 0.1
+
+seed: 20261121
+workers: 4
+
+# ── 退化增强（只作用于训练集；验证/测试保持干净） ──────────────────────
+degrade_enabled: true
+degrade_prob: 0.35
+degrade_ops:                # 与 YOLO 的 A2 保持一致：低照度 60% + 雾 40%
+  low_light: 0.6
+  fog: 0.4

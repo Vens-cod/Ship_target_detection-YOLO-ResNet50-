@@ -1,0 +1,4 @@
+﻿record_id,frame_index,det_index,video_time_s,x1,y1,x2,y2,det_class,det_conf,fine_class,fine_conf
+20261124_213931_929883,0,0,,108,130,308,224,fishing,0.6624,fishing_boat,0.9596
+20261124_213931_929883,0,1,,422,138,502,198,ship,0.8487,unknown,-1.0
+20261124_213931_929883,0,2,,429,255,532,303,fishing,0.6244,fishing_boat,0.6513
